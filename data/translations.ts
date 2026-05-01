@@ -16,6 +16,7 @@ export type Translation = {
   signing: string;
   signed: string;
   palestine_slogan: string;
+  email_sent: string;
 };
 
 export const translations: Record<Language, Translation> = {
@@ -35,6 +36,7 @@ export const translations: Record<Language, Translation> = {
     signing: "Signing...",
     signed: "Thank you for your support.",
     palestine_slogan: "Iran stands with Palestine",
+    email_sent: "A confirmation email has been sent to your address in your selected language.",
   },
   ar: {
     title: "أنا أتضامن مع إيران",
@@ -52,6 +54,7 @@ export const translations: Record<Language, Translation> = {
     signing: "يتم التوقيع...",
     signed: "شكرا لدعمك.",
     palestine_slogan: "إيران تقف مع فلسطين",
+    email_sent: "تم إرسال بريد إلكتروني للتأكيد إلى عنوانك باللغة التي اخترتها.",
   },
   zh: {
     title: "我与伊朗同在",
@@ -69,6 +72,7 @@ export const translations: Record<Language, Translation> = {
     signing: "签署中...",
     signed: "感谢您的支持。",
     palestine_slogan: "伊朗与巴勒斯坦同在",
+    email_sent: "确认邮件已以您选择的语言发送到您的邮箱。",
   },
   fr: {
     title: "Je soutiens l'Iran",
@@ -86,6 +90,7 @@ export const translations: Record<Language, Translation> = {
     signing: "Signature...",
     signed: "Merci pour votre soutien.",
     palestine_slogan: "L'Iran est solidaire de la Palestine",
+    email_sent: "Un e-mail de confirmation a été envoyé à votre adresse dans la langue sélectionnée.",
   },
   es: {
     title: "Yo estoy con Irán",
@@ -103,6 +108,7 @@ export const translations: Record<Language, Translation> = {
     signing: "Firmando...",
     signed: "Gracias por tu apoyo.",
     palestine_slogan: "Irán apoya a Palestina",
+    email_sent: "Se ha enviado un correo electrónico de confirmación a su dirección en el idioma seleccionado.",
   },
   pt: {
     title: "Eu estou com o Irã",
@@ -120,5 +126,6 @@ export const translations: Record<Language, Translation> = {
     signing: "Assinando...",
     signed: "Obrigado pelo seu apoio.",
     palestine_slogan: "O Irã está com a Palestina",
+    email_sent: "Um e-mail de confirmação foi enviado para o seu endereço no idioma selecionado.",
   }
 };

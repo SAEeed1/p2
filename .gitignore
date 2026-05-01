@@ -1,7 +1,57 @@
+```gitignore
+# Dependencies
 node_modules/
+
+# Build outputs
+dist/
+build/
 .next/
-coverage/
-.DS_Store
+out/
+
+# Environment variables
+.env
+.env.local
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-selfcheck.json
+
+# Logs
 *.log
-.env*
-!.env.example
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+*.coverage
+```
+
+Wait, let me reconsider. The modified files are only `app/page.tsx` and `data/translations.ts` - these are source code files. There are no build artifacts, dependencies, or temporary files in the change list that would require adding ignore rules.
+
+```gitignore
+
+```
