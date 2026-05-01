@@ -31,7 +31,20 @@ export default function CampaignPage() {
   const handleSign = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSigning(true);
+    
+    // Get form data
+    const formData = new FormData(e.target as HTMLFormElement);
+    const name = formData.get('name') as string;
+    const email = formData.get('email') as string;
+    const country = formData.get('country') as string;
+    
+    // Simulate sending email based on selected language
     setTimeout(() => {
+      // In a real application, you would call an API endpoint here
+      // to send the email using a service like SendGrid, Resend, etc.
+      console.log(`Sending confirmation email to ${email} in language: ${lang}`);
+      console.log(`Email content for ${name} from ${country}`);
+      
       setIsSigning(false);
       setHasSigned(true);
       setSignatures(prev => prev + 1);
@@ -68,14 +81,14 @@ export default function CampaignPage() {
         {/* Left Side: I Stand With Iran */}
         <div className="flex items-center pointer-events-auto">
           <span className="text-emerald-500 text-xs md:text-sm font-semibold tracking-wide flex items-center gap-1.5 uppercase">
-            I stand with Iran <span className="text-base">🇮🇷</span>
+            I stand with Iran 🇮🇷
           </span>
         </div>
 
         {/* Right Side: Palestine Slogan & Lang Switcher */}
         <div className="flex items-center gap-3 md:gap-6 pointer-events-auto flex-wrap justify-end">
           <span className="text-white/90 text-xs md:text-sm font-medium flex items-center gap-1.5" dir={isRTL ? 'rtl' : 'ltr'}>
-            {t.palestine_slogan} <span className="text-base">🇵🇸</span>
+            {t.palestine_slogan} 🇵🇸
           </span>
           
           <div className="bg-black/40 backdrop-blur-md border border-white/10 rounded-full px-2 py-1 flex items-center gap-1">
@@ -172,16 +185,16 @@ export default function CampaignPage() {
                     >
                       <div className="space-y-1">
                         <label className="text-sm font-medium text-white/60">{t.name_label}</label>
-                        <input required type="text" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-colors" />
+                        <input required type="text" name="name" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-colors" />
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-1">
                           <label className="text-sm font-medium text-white/60">{t.email_label}</label>
-                          <input required type="email" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-colors" />
+                          <input required type="email" name="email" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-colors" />
                         </div>
                         <div className="space-y-1">
                           <label className="text-sm font-medium text-white/60">{t.country_label}</label>
-                          <select required className="w-full bg-[#1c1c1f] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-colors appearance-none">
+                          <select required name="country" className="w-full bg-[#1c1c1f] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-colors appearance-none">
                             <option value="">Select Country</option>
                             <option value="ir">Iran</option>
                             <option value="us">United States</option>
@@ -222,7 +235,7 @@ export default function CampaignPage() {
                         </motion.div>
                       </div>
                       <h4 className="text-xl font-medium text-emerald-300">{t.signed}</h4>
-                      <p className="text-white/60 text-sm">Your voice is now part of the global call for justice.</p>
+                      <p className="text-white/60 text-sm">{t.email_sent}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
